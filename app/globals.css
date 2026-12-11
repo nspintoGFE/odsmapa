@@ -1,0 +1,116 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "../vendor/shadcn-tailwind-4.13.0.css";
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility scrollbar-gutter-stable {
+  scrollbar-gutter: stable;
+}
+
+:root {
+  --background: #f4f7f6;
+  --foreground: #16332d;
+  --card: #ffffff;
+  --card-foreground: #171717;
+  --popover: #ffffff;
+  --popover-foreground: #171717;
+  --primary: #006b5b;
+  --primary-foreground: #fafafa;
+  --secondary: #f5f5f5;
+  --secondary-foreground: #171717;
+  --muted: #f5f5f5;
+  --muted-foreground: #737373;
+  --accent: #f5f5f5;
+  --accent-foreground: #171717;
+  --destructive: #e7000b;
+  --border: #e5e5e5;
+  --input: #e5e5e5;
+  --ring: #36a38d;
+  --chart-1: #f54900;
+  --chart-2: #009689;
+  --chart-3: #104e64;
+  --chart-4: #ffb900;
+  --chart-5: #fe9a00;
+  --radius: 0.8rem;
+  --sidebar: #fafafa;
+  --sidebar-foreground: #171717;
+  --sidebar-primary: #171717;
+  --sidebar-primary-foreground: #fafafa;
+  --sidebar-accent: #f5f5f5;
+  --sidebar-accent-foreground: #171717;
+  --sidebar-border: #e5e5e5;
+  --sidebar-ring: #a1a1a1;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: "Aptos", "Segoe UI", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Aptos", "Segoe UI", Arial, sans-serif;
+}
+
+/* Keep Leaflet and its floating project list below portals and dialogs. */
+.leaflet-container { isolation: isolate; z-index: 0; }
+
+button { cursor: pointer; }
+.field { display:flex; flex-direction:column; gap:.5rem; font-size:.875rem; font-weight:700; }
+.stat { min-width:88px; border:1px solid #dce7e3; background:white; border-radius:14px; padding:.65rem .9rem; display:flex; flex-direction:column; box-shadow:0 3px 12px rgba(25,71,61,.04); }
+.stat b { font-size:1.25rem; line-height:1; }
+.stat span { color:#607a72; font-size:.72rem; margin-top:.25rem; }
+.map-grid { background-image:linear-gradient(rgba(85,139,126,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(85,139,126,.09) 1px,transparent 1px); background-size:38px 38px; mask-image:linear-gradient(to bottom,black,transparent 90%); }
+.map-stage { position:absolute; left:50%; top:49%; height:88%; aspect-ratio:908/1581; transform:translate(-50%,-50%); filter:drop-shadow(0 12px 18px rgba(31,81,69,.14)); }
+.map-marker { position:absolute; z-index:10; width:34px; height:34px; transform:translate(-50%,-50%); border:4px solid white; border-radius:50% 50% 50% 8px; rotate:-45deg; box-shadow:0 5px 15px rgba(19,67,56,.25); transition:.2s ease; color:white; }
+.map-marker span { display:block; rotate:45deg; font-size:11px; font-weight:900; }
+.map-marker:hover,.map-marker.active { width:42px; height:42px; z-index:15; box-shadow:0 7px 20px rgba(19,67,56,.38); }
+@media(max-width:700px){.map-marker{width:30px;height:30px}.stat{min-width:0;flex:1}.map-grid{background-size:28px 28px}}
